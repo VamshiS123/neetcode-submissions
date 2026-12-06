@@ -1,11 +1,12 @@
 class Solution:
     def hasDuplicate(self, nums: List[int]) -> bool:
-        hs = set()
-        for number in nums:
-            if number in hs:
+        seen = set()
+
+        for num in nums:
+            if num in seen:
                 return True
             else:
-                hs.add(number)
+                seen.add(num)
+        
         return False
-
-         
+        
