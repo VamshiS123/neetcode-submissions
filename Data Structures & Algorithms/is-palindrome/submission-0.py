@@ -1,22 +1,19 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        left = 0
-        right = len(s) - 1
-        
-        while left < right:
-            # Skip non-alphanumeric from left
-            while left < right and not s[left].isalnum():
-                left += 1
-            
-            # Skip non-alphanumeric from right
-            while left < right and not s[right].isalnum():
-                right -= 1
-            
-            # Compare characters (case-insensitive)
-            if s[left].lower() != s[right].lower():
+        l = 0
+        r = len(s) - 1
+
+        while r > l:
+            if not s[r].isalnum():
+                r -= 1
+                continue
+            if not s[l].isalnum():
+                l += 1
+                continue
+            if not s[l].lower() == s[r].lower():
                 return False
             
-            left += 1
-            right -= 1
-        
+            l += 1
+            r -= 1
+
         return True
